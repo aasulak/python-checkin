@@ -1,0 +1,2 @@
+Records: 10
+Average (3rd column): 0

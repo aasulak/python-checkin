@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+echo menu
+
+
+volba=0
+while [ "$volba" -ne "5" ]
+do
+  clear
+
+  echo "1 - vypis meno a aktualnu cestu uzivatela"
+  echo "2 - vypis ipv4 IP adresy"
+  echo "3 - vypis nazov a verziu linuxovej distribucie"
+  echo "4 - vykonaj prikaz (zadaj prikaz a ten sa spusti)"
+  echo "5 - exit"
+
+  read -p "Zadaj volbu: " volba
+done
+ 

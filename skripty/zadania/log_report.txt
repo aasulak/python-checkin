@@ -1,0 +1,4 @@
+Lines: 10
+ERROR: 0
+WARNING: 2
+INFO: 6

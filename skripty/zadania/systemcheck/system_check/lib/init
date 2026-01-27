@@ -1,0 +1,33 @@
+#!/bin/bash
+# init file
+
+echo "Running script: $(basename "$0")"
+echo "Date: $(date)"
+
+set -e
+set -u
+
+cleanup() {
+  echo "Cleaning tmp folder..."
+  rm -rf ./tmp/*
+}
+trap cleanup EXIT ERR
+
+cd "$(dirname "$0")/.." || exit 1
+
+if [ ! -d "logs" ]; then
+  mkdir logs
+fi
+
+if [ ! -d "reports" ]; then
+  mkdir reports
+fi
+
+if [ ! -d "tmp" ]; then
+  mkdir tmp
+fi
+
+if [ ! -d "lib" ]; then
+  mkdir lib
+fi
+

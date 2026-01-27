@@ -1,0 +1,46 @@
+#!/bin/bash
+# syscheck file
+
+system_check() {
+  echo "Starting system check..."
+  report_name="report-$(date +%Y%m%d_%H%M%S).log"
+  report_file="./reports/$report_name"
+
+  echo "==== System Report ====" > "$report_file"
+  echo "Date: $(date)" >> "$report_file"
+  echo "User: $(whoami)" >> "$report_file"
+  echo "Hostname: $(hostname)" >> "$report_file"
+  echo "Kernel version: $(uname -r)" >> "$report_file"
+  echo "" >> "$report_file"
+
+  echo "--- Disk usage ---" >> "$report_file"
+  df -h / >> "$report_file"
+
+  echo "" >> "$report_file"
+  echo "--- Memory info ---" >> "$report_file"
+  free -h >> "$report_file"
+
+  echo "" >> "$report_file"
+  echo "--- Creating temp files ---"
+  lshw > ./tmp/lshw.txt 2>/dev/null || echo "lshw not found" > ./tmp/lshw.txt
+  lscpu > ./tmp/lscpu.txt 2>/dev/null || echo "lscpu not found" > ./tmp/lscpu.txt
+  dmidecode > ./tmp/dmidecode.txt 2>/dev/null || echo "dmidecode not found" > ./tmp/dmidecode.txt
+  netstat -naplut > ./tmp/netstat.txt 2>/dev/null || echo "netstat not found" > ./tmp/netstat.txt
+
+  echo "" >> "$report_file"
+  echo "--- Extra info ---" >> "$report_file"
+
+  cpu=$(grep "Model name" ./tmp/lscpu.txt | head -n1 | cut -d: -f2-)
+  ram=$(grep -i "size:" ./tmp/lshw.txt | head -n1)
+  serial=$(grep -i "Serial Number" ./tmp/dmidecode.txt | head -n1 | cut -d: -f2-)
+  ports=$(grep -E "tcp|udp" ./tmp/netstat.txt | wc -l)
+
+  echo "CPU:$cpu" >> "$report_file"
+  echo "RAM:$ram" >> "$report_file"
+  echo "Serial number:$serial" >> "$report_file"
+  echo "Open ports:$ports" >> "$report_file"
+
+  echo ""
+  echo "Report saved as $report_file"
+}
+
